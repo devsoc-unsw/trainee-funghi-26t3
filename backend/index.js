@@ -1,4 +1,5 @@
 import express from 'express';
+import { getData, setData } from "./helpers.js";
 
 const app = express();
 const port = 3000;
@@ -9,40 +10,19 @@ app.get('/', (req, res) => {
   
 });
 
-const flashcardSets = [flashcardSet];
-
-const flashcardSet = [
-  {
-    question: "200 OK",
-    answer: "The request succeeded."
-  },
-  {
-    question: "201 Created",
-    answer: "A new resource was successfully created (used with POST)."
-  },
-  {
-    question: "400 Bad Request",
-    answer: "The server could not understand the request due to invalid syntax."
-  },
-  {
-    question: "404 Not Found",
-    answer: "The requested resource could not be found."
-  },
-  {
-    question: "500 Internal Server Error",
-    answer: "The server encountered an unexpected condition."
-  },
-];
-
 // Get all flashcard sets
 app.get('/flashcard-sets', (req, res) => {
+  const flashcardSets = getData();
   res.send({ sets: flashcardSets });
 });
 
 // Add a flashcard set
 app.post('/flashcard-sets', (req, res) => {
   const { set } = req.body;
+
+  const flashcardSets = getData();
   flashcardSets.push(set);
+  setData(flashcardSets);
 
   res.status(200);
 });
@@ -50,6 +30,8 @@ app.post('/flashcard-sets', (req, res) => {
 // Get a single flashcard set
 app.get('/flashcard-sets/:setId', (req, res) => {
   const { setId } = req.params;
+
+  const flashcardSets = getData();
 
   res.send(flashcardSets[setId]);
 });
@@ -59,7 +41,9 @@ app.put('/flashcard-sets/:setId', (req, res) => {
   const { setId } = req.params;
   const { set } = req.body;
 
+  const flashcardSets = getData();
   flashcardSets[setId] = set;
+  setData(flashcardSets);
 
   res.status(200);
 });
@@ -68,7 +52,9 @@ app.put('/flashcard-sets/:setId', (req, res) => {
 app.delete('/flashcard-sets/:setId', (req, res) => {
   const { setId } = req.params;
 
+  const flashcardSets = getData();
   flashcardSets.splice(setId, 1);
+  setData(flashcardSets);
 
   res.status(200);
 });
@@ -76,6 +62,8 @@ app.delete('/flashcard-sets/:setId', (req, res) => {
 // Get all flashcards of a flashcard set
 app.get('/flashcard-sets/:setId/flashcards', (req, res) => {
   const { setId } = req.params;
+
+  const flashcardSets = getData();
 
   res.send({ set: flashcardSets[setId] });
 });
@@ -85,7 +73,9 @@ app.post('/flashcard-sets/:setId/flashcards', (req, res) => {
   const { setId } = req.params;
   const { card } = req.body;
 
+  const flashcardSets = getData();
   flashcardSets[setId].push(card);
+  setData(flashcardSets);
 
   res.status(200);
 });
@@ -93,6 +83,8 @@ app.post('/flashcard-sets/:setId/flashcards', (req, res) => {
 // Get a single flashcards of a flashcard set
 app.get('/flashcard-sets/:setId/flashcards/:cardId', (req, res) => {
   const { setId, cardId } = req.params;
+
+  const flashcardSets = getData();
 
   res.send({ card: flashcardSets[setId][cardId] });
 });
@@ -102,7 +94,9 @@ app.put('/flashcard-sets/:setId/flashcards/:cardId', (req, res) => {
   const { setId, cardId } = req.params;
   const { card } = req.body;
 
+  const flashcardSets = getData();
   flashcardSets[setId][cardId] = card;
+  setData(flashcardSets);
 
   res.status(200);
 });
@@ -111,7 +105,9 @@ app.put('/flashcard-sets/:setId/flashcards/:cardId', (req, res) => {
 app.delete('/flashcard-sets/:setId/flashcards/:cardId', (req, res) => {
   const { setId, cardId } = req.params;
 
+  const flashcardSets = getData();
   flashcardSets[setId].splice(cardId, 1);
+  setData(flashcardSets);
 
   res.status(200);
 });
