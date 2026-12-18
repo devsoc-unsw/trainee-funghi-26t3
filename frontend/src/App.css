@@ -1,12 +1,19 @@
 body {
-  background: #d6d4a0;
+  background: #231942;
+  color: #e0b1cb;
+  font-family: Arial, sans-serif;
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
 
 .flashcard {
   position: relative;
-  box-shadow: 0px 0px 4px #654236;
-  background: #db995a;
-  color: #654236;
+  box-shadow: 0px 0px 4px #e0b1cb;
+  background: #5e548e;
+  color: #e0b1cb;
   text-align: center;
   max-width: 50ch;
   padding: 32px 48px;
@@ -24,7 +31,8 @@ body {
   transform: translateY(-50%);
   background: transparent;
   border: none;
-  color: #654236;
+  color: #e0b1cb;
+  font-family: inherit;
   font-size: 28px;
   width: 40px;
   height: 40px;
@@ -41,13 +49,52 @@ body {
 }
 
 .arrow.right:hover {
-  background: #da7635;
-  box-shadow: 0px 0px 10px #e24e1b;
+  background: #9f86c0;
+  box-shadow: 0px 0px 10px #be95c4;
 }
 
 .card-counter {
   display: block;
   margin-top: 16px;
   font-size: 16px;
-  color: #654236;
+  color: #e0b1cb;
+}
+
+.create-form {
+  max-width: 50ch;
+  margin: 20px auto 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.create-form input {
+  padding: 8px 12px;
+  font-family: inherit;
+  font-size: 16px;
+  background: #5e548e;
+  color: #e0b1cb;
+  border: 2px solid #be95c4;
+  border-radius: 8px;
+}
+
+.create-form input::placeholder {
+  color: #e0b1cb;
+  opacity: 0.7;
+}
+
+.create-form button {
+  padding: 8px 12px;
+  font-family: inherit;
+  font-size: 16px;
+  background: #9f86c0;
+  color: #231942;
+  border: 2px solid #be95c4;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.create-form button:hover {
+  background: #be95c4;
+  color: #231942;
 }
