@@ -46,6 +46,10 @@ function App() {
         )}
       </p>
 
+      <span className='card-counter'>
+        {index + 1} / {flashcards.length}
+      </span>
+
       <button
         className='arrow right'
         onClick={(e) => {

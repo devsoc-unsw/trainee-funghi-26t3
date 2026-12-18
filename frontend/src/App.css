@@ -1,8 +1,12 @@
+body {
+  background: #d6d4a0;
+}
+
 .flashcard {
   position: relative;
-  box-shadow: 0px 0px 4px black;
-  background: white;
-  color: black;
+  box-shadow: 0px 0px 4px #654236;
+  background: #db995a;
+  color: #654236;
   text-align: center;
   max-width: 50ch;
   padding: 32px 48px;
@@ -10,15 +14,22 @@
   cursor: pointer;
 }
 
+.flashcard p {
+  font-size: 24px;
+}
+
 .arrow {
   position: absolute;
-  top: 20%;
+  top: 50%;
+  transform: translateY(-50%);
   background: transparent;
   border: none;
-  color: black;
-  font-size: 50px;
+  color: #654236;
+  font-size: 28px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
   cursor: pointer;
-  padding: 4px 8px;
 }
 
 .arrow.left {
@@ -29,8 +40,14 @@
   right: 8px;
 }
 
+.arrow.right:hover {
+  background: #da7635;
+  box-shadow: 0px 0px 10px #e24e1b;
+}
+
 .card-counter {
   display: block;
   margin-top: 16px;
-  font-size: 0.8px;
+  font-size: 16px;
+  color: #654236;
 }
