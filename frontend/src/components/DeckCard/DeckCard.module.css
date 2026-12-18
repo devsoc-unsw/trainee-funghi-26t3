@@ -2,7 +2,41 @@
   background: var(--card-1);
   padding: 16px;
   border-radius: 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
 }
+
 .name {
-  display: block;
+  grid-area: name;
+}
+
+.icon {
+  grid-area: iconA;
+}
+
+.topic {
+  grid-area: topic;
+}
+
+.cardNameContainer {
+  display: grid;
+  align-items: center;
+  gap: 4px;
+  grid-template-areas:
+    'iconA topic'
+    'name name';
+  grid-template-columns: auto 1fr;
+  grid-template-rows: 3fr 1fr;
+  gap: 8px;
+}
+
+.iconContainer {
+  background: #f9f9f9;
+  padding: 8px;
+  border-radius: 100%;
+  color: black;
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }

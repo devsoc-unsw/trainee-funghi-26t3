@@ -35,30 +35,15 @@ const Home = () => {
         <main>
           <h2>Recent Decks</h2>
           <ul className={styles.recentDecksGrid}>
-            <DeckCard
-              topic={{ title: 'COMP3331 ' }}
-              name='Networks topic idk'
-              rusty={20}
-              studied={10}
-            />
-            <DeckCard
-              topic={{ title: 'COMP3331 ' }}
-              name='Networks topic idk'
-              rusty={20}
-              studied={10}
-            />
-            <DeckCard
-              topic={{ title: 'COMP3331 ' }}
-              name='Networks topic idk'
-              rusty={20}
-              studied={10}
-            />
-            <DeckCard
-              topic={{ title: 'COMP3331 ' }}
-              name='Networks topic idk'
-              rusty={20}
-              studied={10}
-            />
+            {dummyTopics.map((topic) => (
+              <DeckCard
+                key={topic.title}
+                topic={topic}
+                name={`${topic.title} thing idk hello bruh omg yo`}
+                rusty={20}
+                studied={10}
+              />
+            ))}
           </ul>
         </main>
       </div>

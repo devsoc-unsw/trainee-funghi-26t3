@@ -9,10 +9,17 @@ interface DeckCardProps {
 }
 
 const DeckCard = ({ topic, name, rusty, studied }: DeckCardProps) => {
+  const Icon = topic.icon;
   return (
     <li className={styles.deckCard}>
-      <h3 className={styles.topicTitle}>
-        {topic.title} <span className={styles.name}>{name}</span>
+      <h3 className={styles.cardNameContainer}>
+        {Icon ? (
+          <div className={styles.iconContainer}>
+            <Icon size={32} className={styles.icon} />
+          </div>
+        ) : null}
+        <span className={styles.topic}>{topic.title}</span>{' '}
+        <span className={styles.name}>{name}</span>
       </h3>
       <p>
         {rusty} rusty, {studied} studied

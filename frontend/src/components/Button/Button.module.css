@@ -16,6 +16,10 @@
 
 .iconContainer {
   background: #f9f9f9;
-  padding: 4px;
+  padding: 8px;
   border-radius: 100%;
+  color: black;
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
