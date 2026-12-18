@@ -1,3 +1,4 @@
+import DeckCard from '../components/DeckCard.tsx/DeckCard';
 import styles from './index.module.css';
 
 const Home = () => {
@@ -30,30 +31,30 @@ const Home = () => {
         <main>
           <h2>Recent Decks</h2>
           <ul className={styles.recentDecksGrid}>
-            <li className={styles.recentDeck}>
-              <h3>
-                COMP3331 <span>Networks topic idk</span>
-              </h3>
-              <p>20 rusty, 10 studied</p>
-            </li>
-            <li className={styles.recentDeck}>
-              <h3>
-                COMP3331 <span>Networks topic idk</span>
-              </h3>
-              <p>20 rusty, 10 studied</p>
-            </li>
-            <li className={styles.recentDeck}>
-              <h3>
-                COMP3331 <span>Networks topic idk</span>
-              </h3>
-              <p>20 rusty, 10 studied</p>
-            </li>
-            <li className={styles.recentDeck}>
-              <h3>
-                COMP3331 <span>Networks topic idk</span>
-              </h3>
-              <p>20 rusty, 10 studied</p>
-            </li>
+            <DeckCard
+              topic={{ title: 'COMP3331 ' }}
+              name='Networks topic idk'
+              rusty={20}
+              studied={10}
+            />
+            <DeckCard
+              topic={{ title: 'COMP3331 ' }}
+              name='Networks topic idk'
+              rusty={20}
+              studied={10}
+            />
+            <DeckCard
+              topic={{ title: 'COMP3331 ' }}
+              name='Networks topic idk'
+              rusty={20}
+              studied={10}
+            />
+            <DeckCard
+              topic={{ title: 'COMP3331 ' }}
+              name='Networks topic idk'
+              rusty={20}
+              studied={10}
+            />
           </ul>
         </main>
       </div>

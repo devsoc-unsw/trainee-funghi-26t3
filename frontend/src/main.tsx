@@ -1,6 +1,6 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
-import './vars.css';
+import './common/vars.css';
 import './index.css';
 import { RouterProvider } from 'react-router/dom';
 import { createBrowserRouter } from 'react-router';

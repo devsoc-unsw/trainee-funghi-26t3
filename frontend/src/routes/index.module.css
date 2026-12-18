@@ -40,15 +40,7 @@
   grid-template-columns: 1fr 1fr;
   list-style-type: none;
   gap: 16px;
-}
-
-.recentDeck {
-  background: var(--card-1);
-  padding: 16px;
-  border-radius: 30px;
-}
-.recentDeck > h3 > span {
-  display: block;
+  padding: 0;
 }
 
 .main {
