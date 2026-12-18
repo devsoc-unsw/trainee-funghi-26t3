@@ -1,11 +1,12 @@
-// Feel free to discuss this
+This data model is open to change, but I've marked some parts
+that should ideally stay the same to avoid code rewrites.
 ```
-FlashcardSets = FlashcardSet[]
+FlashcardSets = FlashcardSet[] // keep this pls
 
 FlashcardSet = {
   title: string,
   description: string,
-  flashcards: Flashcards[]
+  flashcards: Flashcards[] // keep this field pls
 }
 
 Flashcard = {
