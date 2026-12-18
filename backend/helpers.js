@@ -1,15 +1,11 @@
-import fs from "fs";
+import * as fs from 'node:fs/promises';
 
-export function getData() {
-  return fs.readFile("data.json", (err, data) => {
-    if (err) throw err;
+export async function getData() {
+  const data = await fs.readFile("data.json", "utf-8");
 
-    return JSON.parse(data);
-  });
+  return JSON.parse(data);
 }
 
-export function setData(data) {
-  fs.writeFile("data.json", JSON.stringify(data), (err) => {
-    if (err) throw err;
-  });
+export async function setData(data) {
+  await fs.writeFile("data.json", JSON.stringify(data), "utf-8");
 }
