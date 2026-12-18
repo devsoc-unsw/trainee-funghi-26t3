@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, type FormEvent } from 'react';
 import './App.css';
 
 const initialFlashcards = [
@@ -24,7 +24,7 @@ function App() {
   const [newQuestion, setNewQuestion] = useState('');
   const [newAnswer, setNewAnswer] = useState('');
 
-  function handleAddCard(e) {
+  function handleAddCard(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
 
     if (newQuestion.trim() === '' || newAnswer.trim() === '') {
