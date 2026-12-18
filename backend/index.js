@@ -24,7 +24,7 @@ app.post('/flashcard-sets', async (req, res) => {
   flashcardSets.push(set);
   await setData(flashcardSets);
 
-  res.status(200);
+  res.status(200).end();
 });
 
 // Get a single flashcard set
@@ -45,7 +45,7 @@ app.put('/flashcard-sets/:setId', async (req, res) => {
   flashcardSets[setId] = set;
   await setData(flashcardSets);
 
-  res.status(200);
+  res.status(200).end();
 });
 
 // Remove a flashcard set
@@ -56,7 +56,7 @@ app.delete('/flashcard-sets/:setId', async (req, res) => {
   flashcardSets.splice(setId, 1);
   await setData(flashcardSets);
 
-  res.status(200);
+  res.status(200).end();
 });
 
 // Get all flashcards of a flashcard set
@@ -77,7 +77,7 @@ app.post('/flashcard-sets/:setId/flashcards', async (req, res) => {
   flashcardSets[setId].flashcards.push(card);
   await setData(flashcardSets);
 
-  res.status(200);
+  res.status(200).end();
 });
 
 // Get a single flashcards of a flashcard set
@@ -98,7 +98,7 @@ app.put('/flashcard-sets/:setId/flashcards/:cardId', async (req, res) => {
   flashcardSets[setId].flashcards[cardId] = card;
   await setData(flashcardSets);
 
-  res.status(200);
+  res.status(200).end();
 });
 
 // Remove a flashcard from a flashcard set
@@ -109,7 +109,7 @@ app.delete('/flashcard-sets/:setId/flashcards/:cardId', async (req, res) => {
   flashcardSets[setId].flashcards.splice(cardId, 1);
   await setData(flashcardSets);
 
-  res.status(200);
+  res.status(200).end();
 });
 
 app.listen(port, () => {
