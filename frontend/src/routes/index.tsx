@@ -1,56 +1,13 @@
-import { useState } from 'react';
 import Button from '../components/Button/Button';
 import ButtonList from '../components/ButtonList/ButtonList';
 import DeckCard from '../components/DeckCard/DeckCard';
+import LeftNav from '../components/LeftNav.tsx/LeftNav';
 import dummyTopics from '../dummy/topics';
 import styles from './index.module.css';
-import {
-  HomeIcon,
-  PanelLeftClose,
-  PanelLeftOpen,
-  PlayingCardsFan,
-  SquarePen,
-  User,
-  Users,
-} from 'lucide-react';
-
 const Home = () => {
-  const [sidebarOpen, setSidebarOpen] = useState(true);
-
   return (
     <div className={styles.homePage}>
-      <nav className={styles.leftNav}>
-        <ButtonList>
-          <Button
-            icon={sidebarOpen ? PanelLeftClose : PanelLeftOpen}
-            isExpanded={sidebarOpen}
-            onClick={() => {
-              setSidebarOpen(!sidebarOpen);
-            }}
-          >
-            Toggle sidebar
-          </Button>
-          <Button icon={HomeIcon} isExpanded={sidebarOpen}>
-            Home
-          </Button>
-        </ButtonList>
-        <ButtonList>
-          <Button icon={PlayingCardsFan} isExpanded={sidebarOpen}>
-            Flashcard sets
-          </Button>
-          <Button icon={Users} isExpanded={sidebarOpen}>
-            Friends
-          </Button>
-          <Button icon={SquarePen} isExpanded={sidebarOpen}>
-            Create a deck
-          </Button>
-        </ButtonList>
-        <ButtonList>
-          <Button icon={User} isExpanded={sidebarOpen}>
-            Your profile
-          </Button>
-        </ButtonList>
-      </nav>
+      <LeftNav />
       <div className={styles.main}>
         <header className={styles.header}>
           <h1>Evening recall session?</h1>
