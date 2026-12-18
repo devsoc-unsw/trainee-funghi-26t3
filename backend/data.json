@@ -1,0 +1,24 @@
+[
+  [
+    {
+      "question": "200 OK",
+      "answer": "The request succeeded."
+    },
+    {
+      "question": "201 Created",
+      "answer": "A new resource was successfully created (used with POST)."
+    },
+    {
+      "question": "400 Bad Request",
+      "answer": "The server could not understand the request due to invalid syntax."
+    },
+    {
+      "question": "404 Not Found",
+      "answer": "The requested resource could not be found."
+    },
+    {
+      "question": "500 Internal Server Error",
+      "answer": "The server encountered an unexpected condition."
+    }
+  ]
+]
