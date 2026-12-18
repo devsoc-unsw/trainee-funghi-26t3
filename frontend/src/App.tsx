@@ -1,8 +1,25 @@
 import { useState } from 'react';
 import './App.css';
 
+const flashcards = [
+  {
+    question: 'What colour is the sky',
+    answer: 'Blue',
+  },
+  {
+    question: 'What do cows eat',
+    answer: 'Grass',
+  },
+  {
+    question: 'Is the sun a planet or a star',
+    answer: 'A star',
+  },
+];
+
 function App() {
   const [isFrontSide, setIsFrontSide] = useState(true);
+  const [index, setIndex] = useState(0);
+
   return (
     <div
       className='flashcard'
@@ -10,13 +27,35 @@ function App() {
         setIsFrontSide(!isFrontSide);
       }}
     >
+      <button
+        className='arrow left'
+        onClick={(e) => {
+          e.stopPropagation();
+          setIndex(index === 0 ? flashcards.length - 1 : index - 1);
+          setIsFrontSide(true);
+        }}
+      >
+        {'<'}
+      </button>
+
       <p>
         {isFrontSide ? (
-          <strong>what time is it right now</strong>
+          <strong>{flashcards[index].question}</strong>
         ) : (
-          <em>18:54 (6:54PM) AEDT</em>
+          <em>{flashcards[index].answer}</em>
         )}
       </p>
+
+      <button
+        className='arrow right'
+        onClick={(e) => {
+          e.stopPropagation();
+          setIndex(index === flashcards.length - 1 ? 0 : index + 1);
+          setIsFrontSide(true);
+        }}
+      >
+        {'>'}
+      </button>
     </div>
   );
 }
