@@ -22,7 +22,7 @@ const Home = () => {
         </div>
       </nav>
       <div className={styles.main}>
-        <header>
+        <header className={styles.header}>
           <h1>Evening recall session?</h1>
           <ButtonList>
             {dummyTopics.map((topic) => (
@@ -32,7 +32,7 @@ const Home = () => {
             ))}
           </ButtonList>
         </header>
-        <main>
+        <main className={styles.recentDecksContainer}>
           <h2>Recent Decks</h2>
           <ul className={styles.recentDecksGrid}>
             {dummyTopics.map((topic) => (

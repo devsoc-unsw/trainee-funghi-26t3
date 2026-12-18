@@ -1,14 +1,16 @@
 .deckCard {
   background: var(--card-1);
-  padding: 8px 24px;
+  padding: 16px 24px;
   border-radius: 30px;
   display: flex;
   flex-direction: column;
+  justify-content: space-between;
   gap: 16px;
 }
 
 .name {
   grid-area: name;
+  font-size: 1.8rem;
 }
 
 .icon {
@@ -28,7 +30,6 @@
     'iconA topic'
     'name name';
   grid-template-columns: auto 1fr;
-  grid-template-rows: 3fr 1fr;
 }
 
 .iconContainer {
@@ -42,6 +43,5 @@
 }
 
 .status {
-  padding: 8px 0px;
   font-weight: bold;
 }
