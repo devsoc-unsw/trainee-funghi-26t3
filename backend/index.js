@@ -6,10 +6,6 @@ const port = 3000;
 
 app.use(express.json());
 
-app.get('/', (req, res) => {
-  
-});
-
 // Get all flashcard sets
 app.get('/flashcard-sets', async (req, res) => {
   const flashcardSets = await getData();
