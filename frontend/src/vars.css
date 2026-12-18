@@ -1,0 +1,13 @@
+:root {
+  --bg: white;
+  --text: black;
+  --card-1: lightblue;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: black;
+    --text: white;
+    --card-1: darkblue;
+  }
+}

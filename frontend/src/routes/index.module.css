@@ -1,0 +1,61 @@
+.homePage {
+  display: flex;
+  gap: 32px;
+  margin: 128px;
+}
+
+.leftNav {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.leftNav > * {
+  display: flex;
+  flex-direction: column;
+}
+
+.profilePicture {
+  width: 128px;
+  aspect-ratio: 1/1;
+  background-image: url('https://cataas.com/cat');
+  background-size: cover;
+  border-radius: 50%;
+}
+
+.profileNameAndPicture {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  text-align: center;
+  font-weight: bold;
+  font-size: 1.5rem;
+}
+
+.recentDecksGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  list-style-type: none;
+  gap: 16px;
+}
+
+.recentDeck {
+  background: var(--card-1);
+  padding: 16px;
+  border-radius: 30px;
+}
+.recentDeck > h3 > span {
+  display: block;
+}
+
+.main {
+  flex: 1;
+}
+
+.leaderboardList {
+  list-style-type: none;
+  padding-left: 0;
+}
