@@ -2,6 +2,7 @@
   --bg: white;
   --text: black;
   --card-1: lightblue;
+  --btn-bg: #e1e1e1;
 }
 
 @media (prefers-color-scheme: dark) {

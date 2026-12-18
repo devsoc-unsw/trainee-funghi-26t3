@@ -1,3 +1,4 @@
+import Button from '../components/Button.tsx/Button';
 import DeckCard from '../components/DeckCard.tsx/DeckCard';
 import styles from './index.module.css';
 
@@ -22,10 +23,18 @@ const Home = () => {
         <header>
           <h1>Evening recall session?</h1>
           <ul>
-            <li>All</li>
-            <li>COMP3331</li>
-            <li>COMP2521</li>
-            <li>COMP3311</li>
+            <li>
+              <Button>All</Button>
+            </li>
+            <li>
+              <Button>COMP3331</Button>
+            </li>
+            <li>
+              <Button>COMP2521</Button>
+            </li>
+            <li>
+              <Button>COMP2521</Button>
+            </li>
           </ul>
         </header>
         <main>

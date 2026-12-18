@@ -1,0 +1,5 @@
+.button {
+  background: var(--btn-bg);
+  color: black;
+  border-radius: 32px;
+}
