@@ -17,9 +17,8 @@
 }
 
 .button.collapsed {
-  padding: 4px 8px 4px 8px;
+  padding: none;
   gap: 0;
-  /* Icon-only width: 8px left pad + 48px icon (32px + 8px*2 padding) + 8px right pad */
   max-width: 64px;
 }
 
@@ -32,7 +31,8 @@
   display: grid;
   grid-template-columns: 1fr;
   opacity: 1;
-  transition: grid-template-columns 0.2s ease-in-out,
+  transition:
+    grid-template-columns 0.2s ease-in-out,
     opacity 0.15s ease-in-out;
 }
 

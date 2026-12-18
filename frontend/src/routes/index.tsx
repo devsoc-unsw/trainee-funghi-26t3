@@ -2,6 +2,7 @@ import Button from '../components/Button/Button';
 import ButtonList from '../components/ButtonList/ButtonList';
 import DeckCard from '../components/DeckCard/DeckCard';
 import LeftNav from '../components/LeftNav.tsx/LeftNav';
+import ProfilePicture from '../components/ProfilePicture/ProfilePicture';
 import dummyTopics from '../dummy/topics';
 import styles from './index.module.css';
 const Home = () => {
@@ -34,27 +35,35 @@ const Home = () => {
           </ul>
         </main>
       </div>
-      <aside>
-        <section aria-label='Your Profile'>
+      <aside className={styles.profileAside}>
+        <section className={styles.profile} aria-label='Your Profile'>
           <div className={styles.profileNameAndPicture}>
-            <div
-              className={styles.profilePicture}
-              aria-label='Profile picture'
-            />
+            <ProfilePicture size={192} />
             <p>lachlantula</p>
           </div>
-          <p>
+          <section className={styles.profileActivity}>
             <h2>Your activity</h2>
             <p>2.5h</p>
-          </p>
+          </section>
         </section>
-        <section>
+        <section className={styles.leaderboard}>
           <h2>Leaderboard</h2>
           <ul className={styles.leaderboardList}>
-            <li>#1 - simbache</li>
-            <li>#2 - pranav071163</li>
-            <li>#3 - convexconcave</li>
-            <li>#4 - chiffont</li>
+            <li>
+              <ProfilePicture /> #1 - simbache
+            </li>
+            <li>
+              <ProfilePicture />
+              #2 - pranav071163
+            </li>
+            <li>
+              <ProfilePicture />
+              #3 - convexconcave
+            </li>
+            <li>
+              <ProfilePicture />
+              #4 - chiffont
+            </li>
           </ul>
         </section>
       </aside>
