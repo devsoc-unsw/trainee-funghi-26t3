@@ -8,6 +8,12 @@
   display: flex;
   gap: 8px;
   align-items: center;
+  border: none;
+}
+
+.button:hover {
+  outline: 1px solid black;
+  cursor: pointer;
 }
 
 .hidden {

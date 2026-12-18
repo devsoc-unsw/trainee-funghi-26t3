@@ -11,7 +11,14 @@ interface DeckCardProps {
 const DeckCard = ({ topic, name, rusty, studied }: DeckCardProps) => {
   const Icon = topic.icon;
   return (
-    <li className={styles.deckCard}>
+    <li
+      className={styles.deckCard}
+      style={
+        topic.colour
+          ? { background: topic.colour }
+          : { background: 'var(--card-1)' }
+      }
+    >
       <h3 className={styles.cardNameContainer}>
         {Icon ? (
           <div className={styles.iconContainer}>
@@ -21,7 +28,7 @@ const DeckCard = ({ topic, name, rusty, studied }: DeckCardProps) => {
         <span className={styles.topic}>{topic.title}</span>{' '}
         <span className={styles.name}>{name}</span>
       </h3>
-      <p>
+      <p className={styles.status}>
         {rusty} rusty, {studied} studied
       </p>
     </li>

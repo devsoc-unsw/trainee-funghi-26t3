@@ -9,14 +9,17 @@ const dummyTopics: Topic[] = [
   {
     title: 'COMP3331',
     icon: Network,
+    colour: '#ECC0C0',
   },
   {
     title: 'COMP2521',
     icon: GraphStar,
+    colour: '#F3F1BA',
   },
   {
     title: 'COMP3311',
     icon: Database,
+    colour: '#D0E3FF',
   },
 ];
 
