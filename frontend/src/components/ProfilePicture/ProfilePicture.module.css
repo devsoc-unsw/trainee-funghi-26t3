@@ -1,0 +1,6 @@
+.profilePicture {
+  aspect-ratio: 1/1;
+  background-image: url('https://cataas.com/cat');
+  background-size: cover;
+  border-radius: 50%;
+}

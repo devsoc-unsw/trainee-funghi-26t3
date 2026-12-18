@@ -1,0 +1,14 @@
+.leftNav {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  justify-content: space-between;
+  width: 240px;
+}
+
+.leftNav > * {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
