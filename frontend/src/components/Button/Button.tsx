@@ -3,25 +3,41 @@ import styles from './Button.module.css';
 import clsx from 'clsx';
 
 interface ButtonProps {
-  isExpandedState?: [boolean, setIsExpanded?: React.SetStateAction<boolean>];
+  isExpanded?: boolean;
   icon?: LucideIcon;
   children: React.ReactNode;
+  onClick?: (e: React.MouseEvent<HTMLButtonElement>) => void;
 }
 
-const Button = ({ isExpandedState, icon: Icon, children }: ButtonProps) => {
-  const expanded = isExpandedState === undefined ? true : isExpandedState[0];
-  if (Icon === undefined && isExpandedState && isExpandedState[0] === false) {
+const Button = ({
+  isExpanded,
+  icon: Icon,
+  children,
+  onClick: onClickFn,
+}: ButtonProps) => {
+  const expanded = isExpanded === undefined ? true : isExpanded;
+  if (Icon === undefined && isExpanded === false) {
     console.error('Shrunk button but no icon found!');
   }
   return (
-    <button className={styles.button}>
+    <button
+      className={clsx(styles.button, expanded === false && styles.collapsed)}
+      onClick={(e) => {
+        if (onClickFn) onClickFn(e);
+      }}
+    >
       {Icon ? (
         <div className={styles.iconContainer}>
           <Icon size={32} />
         </div>
       ) : null}
-      <div className={clsx(expanded === false && styles.hidden)}>
-        {children}
+      <div
+        className={clsx(
+          styles.labelWrap,
+          expanded === false && styles.collapsed,
+        )}
+      >
+        <div className={styles.children}>{children}</div>
       </div>
     </button>
   );

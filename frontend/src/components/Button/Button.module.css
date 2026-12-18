@@ -4,11 +4,16 @@
   border-radius: 32px;
   padding: 4px 48px 4px 8px;
   font-weight: bold;
-  transition: width 0.2s linear;
+  transition: padding 0.2s ease-in-out, gap 0.2s ease-in-out;
   display: flex;
   gap: 8px;
   align-items: center;
   border: none;
+}
+
+.button.collapsed {
+  padding: 4px 8px 4px 8px;
+  gap: 0;
 }
 
 .button:hover {
@@ -16,8 +21,23 @@
   cursor: pointer;
 }
 
-.hidden {
-  visibility: hidden;
+.labelWrap {
+  display: grid;
+  grid-template-columns: 1fr;
+  opacity: 1;
+  transition: grid-template-columns 0.2s ease-in-out,
+    opacity 0.15s ease-in-out;
+}
+
+.labelWrap.collapsed {
+  grid-template-columns: 0fr;
+  opacity: 0;
+}
+
+.children {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
 }
 
 .iconContainer {
@@ -28,4 +48,11 @@
   display: flex;
   justify-content: center;
   align-items: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button,
+  .labelWrap {
+    transition: none;
+  }
 }
