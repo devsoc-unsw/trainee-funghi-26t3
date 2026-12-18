@@ -1,0 +1,8 @@
+.flashcard {
+  box-shadow: 0px 0px 4px black;
+  background: white;
+  color: black;
+  text-align: center;
+  max-width: 50ch;
+  padding: 32px 16px;
+}
