@@ -7,7 +7,8 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "oxlint",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "deploy": "cf deploy"
   },
   "dependencies": {
     "react": "^19.3.1",
@@ -22,6 +23,7 @@
     "@vitejs/devtools-rolldown": "^0.9.2",
     "@vitejs/devtools-vite": "^0.9.2",
     "@vitejs/plugin-react": "^6.3.1",
+    "cf": "^1.1.0",
     "oxlint": "^1.97.0",
     "typescript": "~7.0.2",
     "vite": "^8.4.3",
