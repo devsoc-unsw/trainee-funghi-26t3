@@ -1,5 +1,7 @@
-import Button from '../components/Button.tsx/Button';
-import DeckCard from '../components/DeckCard.tsx/DeckCard';
+import Button from '../components/Button/Button';
+import ButtonList from '../components/ButtonList/ButtonList';
+import DeckCard from '../components/DeckCard/DeckCard';
+import dummyTopics from '../dummy/topics';
 import styles from './index.module.css';
 
 const Home = () => {
@@ -22,20 +24,13 @@ const Home = () => {
       <div className={styles.main}>
         <header>
           <h1>Evening recall session?</h1>
-          <ul>
-            <li>
-              <Button>All</Button>
-            </li>
-            <li>
-              <Button>COMP3331</Button>
-            </li>
-            <li>
-              <Button>COMP2521</Button>
-            </li>
-            <li>
-              <Button>COMP2521</Button>
-            </li>
-          </ul>
+          <ButtonList>
+            {dummyTopics.map((topic) => (
+              <li key={topic.title}>
+                <Button icon={topic.icon}>{topic.title}</Button>
+              </li>
+            ))}
+          </ButtonList>
         </header>
         <main>
           <h2>Recent Decks</h2>

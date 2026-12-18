@@ -1,5 +1,7 @@
+import type { LucideIcon } from 'lucide-react';
+
 export interface Topic {
   title: string;
-  icon?: string;
+  icon?: LucideIcon;
   description?: string;
 }
