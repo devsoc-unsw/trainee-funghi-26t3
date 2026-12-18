@@ -1,0 +1,104 @@
+.homePage {
+  display: flex;
+  gap: 32px;
+  margin: 128px;
+}
+
+.profileNameAndPicture {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  text-align: center;
+  font-weight: bold;
+  font-size: 1.8rem;
+}
+
+.recentDecksGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  list-style-type: none;
+  gap: 16px;
+  padding: 0;
+  flex: 1;
+}
+
+.main {
+  flex: 4;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.recentDecksContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  flex: 1;
+}
+
+.recentDecksContainer h2 {
+  font-size: 2rem;
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.header h1 {
+  font-size: 3rem;
+}
+
+.profileAside {
+  flex: 1;
+  background: var(--btn-bg);
+  padding: 64px 32px;
+  border-radius: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.profileActivity,
+.leaderboard {
+  border-radius: 32px;
+  background: var(--bg);
+  padding: 16px 16px 32px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.profile {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.profileActivity h2,
+.leaderboard h2 {
+  font-size: 1.5rem;
+}
+
+.profileActivity p {
+  font-size: 2rem;
+  font-weight: 600;
+}
+
+.leaderboardList {
+  list-style-type: none;
+  padding-left: 0;
+  font-weight: bold;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.leaderboardList > li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}

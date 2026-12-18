@@ -1,0 +1,65 @@
+.button {
+  background: var(--btn-bg);
+  color: black;
+  border-radius: 32px;
+  padding: 4px 48px 4px 8px;
+  font-weight: bold;
+  transition:
+    padding 0.2s ease-in-out,
+    gap 0.2s ease-in-out,
+    max-width 0.2s ease-in-out;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  border: none;
+  max-width: 100%;
+  overflow: hidden;
+}
+
+.button.collapsed {
+  padding: none;
+  gap: 0;
+  max-width: 64px;
+}
+
+.button:hover {
+  outline: 1px solid black;
+  cursor: pointer;
+}
+
+.labelWrap {
+  display: grid;
+  grid-template-columns: 1fr;
+  opacity: 1;
+  transition:
+    grid-template-columns 0.2s ease-in-out,
+    opacity 0.15s ease-in-out;
+}
+
+.labelWrap.collapsed {
+  grid-template-columns: 0fr;
+  opacity: 0;
+}
+
+.children {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.iconContainer {
+  background: #f9f9f9;
+  padding: 8px;
+  border-radius: 100%;
+  color: black;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button,
+  .labelWrap {
+    transition: none;
+  }
+}
