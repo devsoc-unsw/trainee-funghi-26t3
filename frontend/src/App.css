@@ -98,3 +98,20 @@ body {
   background: #be95c4;
   color: #231942;
 }
+
+.remove-btn {
+  margin-top: 12px;
+  padding: 6px 12px;
+  font-family: inherit;
+  font-size: 14px;
+  background: #231942;
+  color: #e0b1cb;
+  border: 1px solid #be95c4;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.remove-btn:hover {
+  background: #9f86c0;
+  color: #231942;
+}

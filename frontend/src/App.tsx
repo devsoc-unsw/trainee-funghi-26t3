@@ -1,23 +1,13 @@
 import { useState, type FormEvent } from 'react';
 import './App.css';
 
-const initialFlashcards = [
-  {
-    question: 'What colour is the sky',
-    answer: 'Blue',
-  },
-  {
-    question: 'What do cows eat',
-    answer: 'Grass',
-  },
-  {
-    question: 'Is the sun a planet or a star',
-    answer: 'A star',
-  },
-];
+interface Flashcard {
+  question: string;
+  answer: string;
+}
 
 function App() {
-  const [cards, setCards] = useState(initialFlashcards);
+  const [cards, setCards] = useState<Flashcard[]>([]);
   const [isFrontSide, setIsFrontSide] = useState(true);
   const [index, setIndex] = useState(0);
 
@@ -43,48 +33,76 @@ function App() {
     setNewAnswer('');
   }
 
+  function handleRemoveCard() {
+    if (cards.length === 0) {
+      return;
+    }
+
+    const updatedCards = cards.filter((_, cardIndex) => cardIndex !== index);
+    setCards(updatedCards);
+    setIndex(Math.max(0, Math.min(index, updatedCards.length - 1)));
+    setIsFrontSide(true);
+  }
+
   return (
     <div>
-      <div
-        className='flashcard'
-        onClick={() => {
-          setIsFrontSide(!isFrontSide);
-        }}
-      >
-        <button
-          className='arrow left'
-          onClick={(e) => {
-            e.stopPropagation();
-            setIndex(index === 0 ? cards.length - 1 : index - 1);
-            setIsFrontSide(true);
+      {cards.length === 0 ? (
+        <div className='flashcard'>
+          <p>No flashcards yet. Add one below!</p>
+        </div>
+      ) : (
+        <div
+          className='flashcard'
+          onClick={() => {
+            setIsFrontSide(!isFrontSide);
           }}
         >
-          {'<'}
-        </button>
+          <button
+            className='arrow left'
+            onClick={(e) => {
+              e.stopPropagation();
+              setIndex(index === 0 ? cards.length - 1 : index - 1);
+              setIsFrontSide(true);
+            }}
+          >
+            {'<'}
+          </button>
 
-        <p>
-          {isFrontSide ? (
-            <strong>{cards[index].question}</strong>
-          ) : (
-            <em>{cards[index].answer}</em>
-          )}
-        </p>
+          <p>
+            {isFrontSide ? (
+              <strong>{cards[index].question}</strong>
+            ) : (
+              <em>{cards[index].answer}</em>
+            )}
+          </p>
 
-        <span className='card-counter'>
-          {index + 1} / {cards.length}
-        </span>
+          <span className='card-counter'>
+            {index + 1} / {cards.length}
+          </span>
 
-        <button
-          className='arrow right'
-          onClick={(e) => {
-            e.stopPropagation();
-            setIndex(index === cards.length - 1 ? 0 : index + 1);
-            setIsFrontSide(true);
-          }}
-        >
-          {'>'}
-        </button>
-      </div>
+          <button
+            type='button'
+            className='remove-btn'
+            onClick={(e) => {
+              e.stopPropagation();
+              handleRemoveCard();
+            }}
+          >
+            Remove Card
+          </button>
+
+          <button
+            className='arrow right'
+            onClick={(e) => {
+              e.stopPropagation();
+              setIndex(index === cards.length - 1 ? 0 : index + 1);
+              setIsFrontSide(true);
+            }}
+          >
+            {'>'}
+          </button>
+        </div>
+      )}
 
       <form className='create-form' onSubmit={handleAddCard}>
         <input
