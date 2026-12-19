@@ -6,3 +6,8 @@ export interface Topic {
   description?: string;
   colour?: string;
 }
+
+export interface Flashcard {
+  question: string;
+  answer: string;
+}

@@ -2,6 +2,7 @@ import styles from './LeftNav.module.css';
 import Button from '../Button/Button';
 import ButtonList from '../ButtonList/ButtonList';
 import { useState } from 'react';
+import { useNavigate } from 'react-router';
 import {
   HomeIcon,
   PanelLeftClose,
@@ -15,6 +16,7 @@ import clsx from 'clsx';
 
 const LeftNav = () => {
   const [sidebarOpen, setSidebarOpen] = useState(true);
+  const navigate = useNavigate();
 
   return (
     <nav
@@ -38,7 +40,11 @@ const LeftNav = () => {
         </Button>
       </ButtonList>
       <ButtonList>
-        <Button icon={PlayingCardsFan} isExpanded={sidebarOpen}>
+        <Button
+          icon={PlayingCardsFan}
+          isExpanded={sidebarOpen}
+          onClick={() => navigate('/flashcards')}
+        >
           Flashcard sets
         </Button>
         <Button icon={Users} isExpanded={sidebarOpen}>

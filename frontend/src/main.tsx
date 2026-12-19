@@ -5,11 +5,16 @@ import './index.css';
 import { RouterProvider } from 'react-router/dom';
 import { createBrowserRouter } from 'react-router';
 import Home from './routes/index.tsx';
+import Flashcards from './routes/flashcards.tsx';
 
 const router = createBrowserRouter([
   {
     path: '/',
     element: <Home />,
+  },
+  {
+    path: '/flashcards',
+    element: <Flashcards />,
   },
 ]);
 
