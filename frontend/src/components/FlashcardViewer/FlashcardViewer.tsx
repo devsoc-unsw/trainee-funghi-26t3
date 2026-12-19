@@ -1,13 +1,14 @@
 import { useState, type FormEvent } from 'react';
-import './App.css';
+import type { Flashcard } from '../../common/types';
+import styles from './FlashcardViewer.module.css';
 
-interface Flashcard {
-  question: string;
-  answer: string;
+interface FlashcardViewerProps {
+  cards: Flashcard[];
+  title?: string;
 }
 
-function App() {
-  const [cards, setCards] = useState<Flashcard[]>([]);
+const FlashcardViewer = ({ cards: initialCards, title }: FlashcardViewerProps) => {
+  const [cards, setCards] = useState<Flashcard[]>(initialCards);
   const [isFrontSide, setIsFrontSide] = useState(true);
   const [index, setIndex] = useState(0);
 
@@ -45,20 +46,22 @@ function App() {
   }
 
   return (
-    <div>
+    <div className={styles.viewer}>
+      {title ? <h2 className={styles.title}>{title}</h2> : null}
+
       {cards.length === 0 ? (
-        <div className='flashcard'>
+        <div className={styles.flashcard}>
           <p>No flashcards yet. Add one below!</p>
         </div>
       ) : (
         <div
-          className='flashcard'
+          className={styles.flashcard}
           onClick={() => {
             setIsFrontSide(!isFrontSide);
           }}
         >
           <button
-            className='arrow left'
+            className={`${styles.arrow} ${styles.left}`}
             onClick={(e) => {
               e.stopPropagation();
               setIndex(index === 0 ? cards.length - 1 : index - 1);
@@ -76,13 +79,13 @@ function App() {
             )}
           </p>
 
-          <span className='card-counter'>
+          <span className={styles.counter}>
             {index + 1} / {cards.length}
           </span>
 
           <button
             type='button'
-            className='remove-btn'
+            className={styles.removeBtn}
             onClick={(e) => {
               e.stopPropagation();
               handleRemoveCard();
@@ -92,7 +95,7 @@ function App() {
           </button>
 
           <button
-            className='arrow right'
+            className={`${styles.arrow} ${styles.right}`}
             onClick={(e) => {
               e.stopPropagation();
               setIndex(index === cards.length - 1 ? 0 : index + 1);
@@ -104,7 +107,7 @@ function App() {
         </div>
       )}
 
-      <form className='create-form' onSubmit={handleAddCard}>
+      <form className={styles.form} onSubmit={handleAddCard}>
         <input
           type='text'
           placeholder='Enter question'
@@ -121,6 +124,6 @@ function App() {
       </form>
     </div>
   );
-}
+};
 
-export default App;
+export default FlashcardViewer;

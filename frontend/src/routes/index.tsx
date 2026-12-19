@@ -30,6 +30,7 @@ const Home = () => {
                 name={`${topic.title} thing idk hello bruh omg yo`}
                 rusty={20}
                 studied={10}
+                to='/flashcards'
               />
             ))}
           </ul>

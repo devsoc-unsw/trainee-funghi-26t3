@@ -6,6 +6,14 @@
   flex-direction: column;
   justify-content: space-between;
   gap: 16px;
+  text-decoration: none;
+  color: inherit;
+  height: 100%;
+}
+
+.deckCard:hover {
+  outline: 1px solid black;
+  cursor: pointer;
 }
 
 .name {
