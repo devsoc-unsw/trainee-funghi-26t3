@@ -1,4 +1,4 @@
-import { MongoClient, Collection, Db, ObjectId } from "mongodb";
+import { MongoClient, Collection, Db } from "mongodb";
 import * as dotenv from "dotenv";
 
 let client: MongoClient;
