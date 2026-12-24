@@ -1,4 +1,4 @@
-import { Flashcard, FlashcardSet } from "../shared/types";
+import type { Flashcard, FlashcardSet } from "../shared/types";
 
 const SERVER_URL = "http://localhost:3000";
 
