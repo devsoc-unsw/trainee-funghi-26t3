@@ -7,7 +7,7 @@ const flashcardSetsRouter = Router();
 flashcardSetsRouter.get("/", async (req, res) => {
   const flashcardSets = await getData();
 
-  res.send({ sets: flashcardSets });
+  res.send(flashcardSets);
 });
 
 // Add a flashcard set
@@ -77,7 +77,7 @@ flashcardSetsRouter.get("/:setId/flashcards", async (req, res) => {
     return res.status(404).send({ error: `Flashcard set with index ${setId} is not found.` });
   }
 
-  res.send({ cards: flashcardSets[setId].flashcards });
+  res.send(flashcardSets[setId].flashcards);
 });
 
 // Add a flashcard to a flashcard set
@@ -109,7 +109,7 @@ flashcardSetsRouter.get("/:setId/flashcards/:cardId", async (req, res) => {
     return res.status(404).send({ error: `Flashcard with index ${cardId} is not found.` });
   }
 
-  res.send({ card: flashcardSets[setId].flashcards[cardId] });
+  res.send(flashcardSets[setId].flashcards[cardId]);
 });
 
 // Update a flashcard of a flashcard set
