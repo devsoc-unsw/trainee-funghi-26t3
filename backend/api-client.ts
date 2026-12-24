@@ -6,7 +6,7 @@ const SERVER_URL = "http://localhost:3000";
 async function fetchData(url: string, method = "GET", body: object | null = null) {
   const options: RequestInit = { method };
 
-  if (method === "POST" || method === "PUT") {
+  if (body !== null) {
     options.headers = { "Content-Type": "application/json" };
     options.body = JSON.stringify(body);
   }
