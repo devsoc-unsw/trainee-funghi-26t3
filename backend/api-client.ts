@@ -25,69 +25,69 @@ async function fetchData(url: string, method = "GET", body: object | null = null
 /**
  * Get all flashcard sets
  */
-export async function getAllFlashcardSets() {
-  return await fetchData("/flashcard-sets");
+export function getAllFlashcardSets() {
+  return fetchData("/flashcard-sets");
 }
 
 /**
  * Add a flashcard set
  */
-export async function addFlashcardSet(set: FlashcardSet) {
-  await fetchData("/flashcard-sets", "POST", { set });
+export function addFlashcardSet(set: FlashcardSet) {
+  return fetchData("/flashcard-sets", "POST", { set });
 }
 
 /**
  * Get a single flashcard set
  */
-export async function getFlashcardSet(setId: number) {
-  return await fetchData(`/flashcard-sets/${setId}`);
+export function getFlashcardSet(setId: number) {
+  return fetchData(`/flashcard-sets/${setId}`);
 }
 
 /**
  * Update a flashcard set
  */
-export async function updateFlashcardSet(setId: number, set: FlashcardSet) {
-  await fetchData(`/flashcard-sets/${setId}`, "PUT", { set });
+export function updateFlashcardSet(setId: number, set: FlashcardSet) {
+  return fetchData(`/flashcard-sets/${setId}`, "PUT", { set });
 }
 
 /**
  * Remove a flashcard set
  */
-export async function removeFlashcardSet(setId: number) {
-  await fetchData(`/flashcard-sets/${setId}`, "DELETE");
+export function removeFlashcardSet(setId: number) {
+  return fetchData(`/flashcard-sets/${setId}`, "DELETE");
 }
 
 /**
  * Get all flashcards of a flashcard set
  */
-export async function getAllFlashcards(setId: number) {
-  return await fetchData(`/flashcard-sets/${setId}/flashcards`);
+export function getAllFlashcards(setId: number) {
+  return fetchData(`/flashcard-sets/${setId}/flashcards`);
 }
 
 /**
  * Add a flashcard to a flashcard set
  */
-export async function addFlashcard(setId: number, card: Flashcard) {
-  await fetchData(`/flashcard-sets/${setId}/flashcards`, "POST", { card });
+export function addFlashcard(setId: number, card: Flashcard) {
+  return fetchData(`/flashcard-sets/${setId}/flashcards`, "POST", { card });
 }
 
 /**
  * Get a single flashcards of a flashcard set
  */
-export async function getFlashcard(setId: number, cardId: number) {
-  return await fetchData(`/flashcard-sets/${setId}/flashcards/${cardId}`);
+export function getFlashcard(setId: number, cardId: number) {
+  return fetchData(`/flashcard-sets/${setId}/flashcards/${cardId}`);
 }
 
 /**
  * Update a flashcard of a flashcard set
  */
-export async function updateFlashcard(setId: number, cardId: number, card: Flashcard) {
-  await fetchData(`/flashcard-sets/${setId}/flashcards/${cardId}`, "PUT", { card });
+export function updateFlashcard(setId: number, cardId: number, card: Flashcard) {
+  return fetchData(`/flashcard-sets/${setId}/flashcards/${cardId}`, "PUT", { card });
 }
 
 /**
  * Remove a flashcard of a flashcard set
  */
-export async function removeFlashcard(setId: number, cardId: number) {
-  await fetchData(`/flashcard-sets/${setId}/flashcards/${cardId}`, "DELETE");
+export function removeFlashcard(setId: number, cardId: number) {
+  return fetchData(`/flashcard-sets/${setId}/flashcards/${cardId}`, "DELETE");
 }
