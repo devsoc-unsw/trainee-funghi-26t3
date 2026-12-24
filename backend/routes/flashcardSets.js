@@ -17,7 +17,7 @@ flashcardSetsRouter.post("/", async (req, res) => {
   flashcardSets.push(set);
   await setData(flashcardSets);
 
-  res.status(200).end();
+  res.end();
 });
 
 // Get a single flashcard set
@@ -30,7 +30,7 @@ flashcardSetsRouter.get("/:setId", async (req, res) => {
     return res.status(404).send({ error: `Flashcard set with index ${setId} is not found.` });
   }
 
-  res.status(200).send(flashcardSets[setId]);
+  res.send(flashcardSets[setId]);
 });
 
 // Update a flashcard set
@@ -47,7 +47,7 @@ flashcardSetsRouter.put("/:setId", async (req, res) => {
   flashcardSets[setId] = set;
   await setData(flashcardSets);
 
-  res.status(200).end();
+  res.end();
 });
 
 // Remove a flashcard set
@@ -63,7 +63,7 @@ flashcardSetsRouter.delete("/:setId", async (req, res) => {
   flashcardSets.splice(setId, 1);
   await setData(flashcardSets);
 
-  res.status(200).end();
+  res.end();
 });
 
 // Get all flashcards of a flashcard set
@@ -76,7 +76,7 @@ flashcardSetsRouter.get("/:setId/flashcards", async (req, res) => {
     return res.status(404).send({ error: `Flashcard set with index ${setId} is not found.` });
   }
 
-  res.status(200).send({ cards: flashcardSets[setId].flashcards });
+  res.send({ cards: flashcardSets[setId].flashcards });
 });
 
 // Add a flashcard to a flashcard set
@@ -93,7 +93,7 @@ flashcardSetsRouter.post("/:setId/flashcards", async (req, res) => {
   flashcardSets[setId].flashcards.push(card);
   await setData(flashcardSets);
 
-  res.status(200).end();
+  res.end();
 });
 
 // Get a single flashcards of a flashcard set
@@ -108,7 +108,7 @@ flashcardSetsRouter.get("/:setId/flashcards/:cardId", async (req, res) => {
     return res.status(404).send({ error: `Flashcard with index ${cardId} is not found.` });
   }
 
-  res.status(200).send({ card: flashcardSets[setId].flashcards[cardId] });
+  res.send({ card: flashcardSets[setId].flashcards[cardId] });
 });
 
 // Update a flashcard of a flashcard set
@@ -127,7 +127,7 @@ flashcardSetsRouter.put("/:setId/flashcards/:cardId", async (req, res) => {
   flashcardSets[setId].flashcards[cardId] = card;
   await setData(flashcardSets);
 
-  res.status(200).end();
+  res.end();
 });
 
 // Remove a flashcard from a flashcard set
@@ -145,7 +145,7 @@ flashcardSetsRouter.delete("/:setId/flashcards/:cardId", async (req, res) => {
   flashcardSets[setId].flashcards.splice(cardId, 1);
   await setData(flashcardSets);
 
-  res.status(200).end();
+  res.end();
 });
 
 export default flashcardSetsRouter;
