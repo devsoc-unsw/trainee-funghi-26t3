@@ -1,4 +1,4 @@
-import type { Flashcard, FlashcardSet } from "../shared/types";
+import type { Flashcard, FlashcardSet, Topic } from "../shared/types";
 
 const SERVER_URL = "http://localhost:3000";
 
@@ -32,8 +32,8 @@ export async function getAllFlashcardSets(): Promise<FlashcardSet[]> {
 /**
  * Add a flashcard set
  */
-export function addFlashcardSet(set: FlashcardSet): Promise<void> {
-  return fetchData("/flashcard-sets", "POST", { set });
+export function addFlashcardSet(topic: Topic): Promise<void> {
+  return fetchData("/flashcard-sets", "POST", { topic });
 }
 
 /**
@@ -46,8 +46,8 @@ export async function getFlashcardSet(setIndex: number): Promise<FlashcardSet> {
 /**
  * Update a flashcard set
  */
-export function updateFlashcardSet(setIndex: number, set: FlashcardSet): Promise<void> {
-  return fetchData(`/flashcard-sets/${setIndex}`, "PUT", { set });
+export function updateFlashcardSet(setIndex: number, topic: Topic): Promise<void> {
+  return fetchData(`/flashcard-sets/${setIndex}`, "PUT", { topic });
 }
 
 /**
