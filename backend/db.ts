@@ -1,10 +1,12 @@
 import { MongoClient, Collection, Db } from "mongodb";
 import * as dotenv from "dotenv";
+import { Flashcard, FlashcardSet } from "../shared/types";
+import { FlashcardSetMeta } from "./common/types";
 
 let client: MongoClient;
 
 export let collections: {
-  flashcardSets: Collection;
+  flashcardSets: Collection<Flashcard | FlashcardSet | FlashcardSetMeta>;
 };
 
 export async function connectToDatabase() {
