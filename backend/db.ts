@@ -6,7 +6,7 @@ import { FlashcardSetMeta } from "./common/types";
 let client: MongoClient;
 
 export let collections: {
-  flashcardSets: Collection<Flashcard | FlashcardSet | FlashcardSetMeta>;
+  flashcards: Collection<Flashcard | FlashcardSet | FlashcardSetMeta>;
 };
 
 export async function connectToDatabase() {
@@ -20,7 +20,7 @@ export async function connectToDatabase() {
     const db: Db = client.db(process.env.DB_NAME);
 
     collections = {
-      flashcardSets: db.collection(process.env.FLASHCARD_SETS_COLLECTION_NAME!),
+      flashcards: db.collection(process.env.FLASHCARD_SETS_COLLECTION_NAME!),
     };
   } catch (error) {
     console.error("Error found when connecting to MongoDB:", error);
