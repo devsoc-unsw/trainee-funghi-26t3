@@ -8,12 +8,10 @@ export interface Topic {
 }
 
 export interface Flashcard {
-  _id?: ObjectId;
   question: string;
   answer: string;
 }
 
 export interface FlashcardSet extends Topic {
-  _id?: ObjectId;
   flashcardIds: ObjectId[];
 }
