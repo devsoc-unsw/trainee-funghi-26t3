@@ -39,55 +39,55 @@ export function addFlashcardSet(set: FlashcardSet): Promise<void> {
 /**
  * Get a single flashcard set
  */
-export async function getFlashcardSet(setId: number): Promise<FlashcardSet> {
-  return fetchData(`/flashcard-sets/${setId}`);
+export async function getFlashcardSet(setIndex: number): Promise<FlashcardSet> {
+  return fetchData(`/flashcard-sets/${setIndex}`);
 }
 
 /**
  * Update a flashcard set
  */
-export function updateFlashcardSet(setId: number, set: FlashcardSet): Promise<void> {
-  return fetchData(`/flashcard-sets/${setId}`, "PUT", { set });
+export function updateFlashcardSet(setIndex: number, set: FlashcardSet): Promise<void> {
+  return fetchData(`/flashcard-sets/${setIndex}`, "PUT", { set });
 }
 
 /**
  * Remove a flashcard set
  */
-export function removeFlashcardSet(setId: number): Promise<void> {
-  return fetchData(`/flashcard-sets/${setId}`, "DELETE");
+export function removeFlashcardSet(setIndex: number): Promise<void> {
+  return fetchData(`/flashcard-sets/${setIndex}`, "DELETE");
 }
 
 /**
  * Get all flashcards of a flashcard set
  */
-export function getAllFlashcards(setId: number): Promise<Flashcard[]> {
-  return fetchData(`/flashcard-sets/${setId}/flashcards`);
+export function getAllFlashcards(setIndex: number): Promise<Flashcard[]> {
+  return fetchData(`/flashcard-sets/${setIndex}/flashcards`);
 }
 
 /**
  * Add a flashcard to a flashcard set
  */
-export function addFlashcard(setId: number, card: Flashcard): Promise<void> {
-  return fetchData(`/flashcard-sets/${setId}/flashcards`, "POST", { card });
+export function addFlashcard(setIndex: number, card: Flashcard): Promise<void> {
+  return fetchData(`/flashcard-sets/${setIndex}/flashcards`, "POST", { card });
 }
 
 /**
  * Get a single flashcards of a flashcard set
  */
-export function getFlashcard(setId: number, cardId: number): Promise<Flashcard> {
-  return fetchData(`/flashcard-sets/${setId}/flashcards/${cardId}`);
+export function getFlashcard(setIndex: number, cardIndex: number): Promise<Flashcard> {
+  return fetchData(`/flashcard-sets/${setIndex}/flashcards/${cardIndex}`);
 }
 
 /**
  * Update a flashcard of a flashcard set
  */
-export function updateFlashcard(setId: number, cardId: number, card: Flashcard): Promise<void> {
-  return fetchData(`/flashcard-sets/${setId}/flashcards/${cardId}`, "PUT", { card });
+export function updateFlashcard(setIndex: number, cardIndex: number, card: Flashcard): Promise<void> {
+  return fetchData(`/flashcard-sets/${setIndex}/flashcards/${cardIndex}`, "PUT", { card });
 }
 
 /**
  * Remove a flashcard of a flashcard set
  */
-export function removeFlashcard(setId: number, cardId: number): Promise<void> {
-  return fetchData(`/flashcard-sets/${setId}/flashcards/${cardId}`, "DELETE");
+export function removeFlashcard(setIndex: number, cardIndex: number): Promise<void> {
+  return fetchData(`/flashcard-sets/${setIndex}/flashcards/${cardIndex}`, "DELETE");
 }
