@@ -13,5 +13,5 @@ export interface Flashcard {
 }
 
 export interface FlashcardSet extends Topic {
-  flashcardIds: ObjectId[];
+  cardOrder: ObjectId[];
 }
