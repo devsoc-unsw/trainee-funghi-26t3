@@ -4,7 +4,7 @@ import * as dotenv from "dotenv";
 let client: MongoClient;
 
 export let collections: {
-  flashcardSets?: Collection;
+  flashcardSets: Collection;
 };
 
 export async function connectToDatabase() {
