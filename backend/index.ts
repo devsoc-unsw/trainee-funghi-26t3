@@ -1,6 +1,6 @@
 import express from "express";
-import { connectToDatabase } from "./db";
-import flashcardSetsRouter from "./routes/flashcardSets.js";
+import { connectToDatabase } from "./db.ts";
+import flashcardSetsRouter from "./routes/flashcardSets.ts";
 
 const app = express();
 const port = 3000;
