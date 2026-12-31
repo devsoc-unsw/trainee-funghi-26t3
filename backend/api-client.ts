@@ -25,7 +25,7 @@ async function fetchData(url: string, method = "GET", body: object | null = null
 /**
  * Get all flashcard sets
  */
-export async function getAllFlashcardSets(): Promise<FlashcardSet[]> {
+export function getAllFlashcardSets(): Promise<FlashcardSet[]> {
   return fetchData("/flashcard-sets");
 }
 
@@ -39,7 +39,7 @@ export function addFlashcardSet(topic: Topic): Promise<void> {
 /**
  * Get a single flashcard set
  */
-export async function getFlashcardSet(setIndex: number): Promise<FlashcardSet> {
+export function getFlashcardSet(setIndex: number): Promise<FlashcardSet> {
   return fetchData(`/flashcard-sets/${setIndex}`);
 }
 
