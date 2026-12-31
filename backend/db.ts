@@ -1,7 +1,7 @@
 import { MongoClient, Collection, Db } from "mongodb";
 import * as dotenv from "dotenv";
-import { Flashcard, FlashcardSet } from "../shared/types";
-import { FlashcardSetMeta } from "./common/types";
+import type { Flashcard, FlashcardSet } from "../shared/types.ts";
+import type { FlashcardSetMeta } from "./common/types.ts";
 
 let client: MongoClient;
 
@@ -17,11 +17,17 @@ export async function connectToDatabase() {
 
     await client.connect();
 
-    const db: Db = client.db(process.env.DB_NAME);
+    const db: Db = client.db("unciDB");
 
     collections = {
-      flashcards: db.collection(process.env.FLASHCARD_SETS_COLLECTION_NAME!),
+      flashcards: db.collection("flashcards"),
     };
+
+    await collections.flashcards.createIndex(
+      { flashcardIds: 1 },
+      { sparse: true },
+      {},
+    );
   } catch (error) {
     console.error("Error found when connecting to MongoDB:", error);
   }
